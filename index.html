@@ -1,0 +1,2342 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualize Widget</title>
+    <style id="mcp-host-fonts">
+      @font-face {
+        font-family: "Anthropic Sans";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSans-Text-Regular-Static.otf")
+          format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Sans";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSans-Text-RegularItalic-Static.otf")
+          format("opentype");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Sans";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSans-Text-Medium-Static.otf")
+          format("opentype");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Sans";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSans-Text-MediumItalic-Static.otf")
+          format("opentype");
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Sans";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSans-Text-Semibold-Static.otf")
+          format("opentype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Sans";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSans-Text-SemiboldItalic-Static.otf")
+          format("opentype");
+        font-weight: 600;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Sans";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSans-Text-Bold-Static.otf")
+          format("opentype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Sans";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSans-Text-BoldItalic-Static.otf")
+          format("opentype");
+        font-weight: 700;
+        font-style: italic;
+        font-display: swap;
+      }
+    </style>
+    <style>
+      @font-face {
+        font-family: "Anthropic Serif";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSerif-Text-Regular-Static.otf")
+          format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Serif";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSerif-Text-RegularItalic-Static.otf")
+          format("opentype");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Serif";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSerif-Text-Medium-Static.otf")
+          format("opentype");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Serif";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSerif-Text-MediumItalic-Static.otf")
+          format("opentype");
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Serif";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSerif-Text-Semibold-Static.otf")
+          format("opentype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Serif";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSerif-Text-SemiboldItalic-Static.otf")
+          format("opentype");
+        font-weight: 600;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Serif";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSerif-Text-Bold-Static.otf")
+          format("opentype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Anthropic Serif";
+        src: url("https://assets.claude.ai/Fonts/AnthropicSerif-Text-BoldItalic-Static.otf")
+          format("opentype");
+        font-weight: 700;
+        font-style: italic;
+        font-display: swap;
+      }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --font-serif: "Anthropic Serif", Georgia, "Times New Roman", serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font-family: inherit;
+      }
+      body {
+        font-family:
+          "Anthropic Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: transparent;
+        padding: 12px;
+      }
+      /* Short var aliases — saves ~5 tokens per reference */
+      :root {
+        --p: var(--color-text-primary);
+        --s: var(--color-text-secondary);
+        --t: var(--color-text-tertiary);
+        --bg2: var(--color-background-secondary);
+        --b: var(--color-border-secondary);
+      }
+
+      /* SVG utility classes — use class="t" instead of repeating font/fill attrs */
+      .t {
+        font-size: 14px;
+        fill: var(--p);
+      }
+      .ts {
+        font-size: 12px;
+        fill: var(--s);
+      }
+      .th {
+        font-size: 14px;
+        fill: var(--p);
+        font-weight: 500;
+      }
+      .box {
+        fill: var(--bg2);
+        stroke: var(--b);
+      }
+      .arr {
+        stroke: var(--t);
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .node {
+        cursor: pointer;
+      }
+      .node:hover rect,
+      .node:hover .box {
+        filter: brightness(0.97);
+      }
+      .node:hover text {
+        opacity: 0.8;
+      }
+
+      /* Form element defaults — model writes bare <input>, styling is automatic */
+      input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        width: 100%;
+        height: 36px;
+        padding: 8px 12px;
+        font-size: 16px;
+        background: var(--color-background-primary);
+        color: var(--color-text-primary);
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: 6px;
+        outline: none;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      textarea {
+        height: auto;
+        min-height: 80px;
+        resize: vertical;
+      }
+      input:not([type="range"]):not([type="checkbox"]):not(
+          [type="radio"]
+        ):hover,
+      select:hover,
+      textarea:hover {
+        border-color: var(--color-border-secondary);
+      }
+      input:not([type="range"]):not([type="checkbox"]):not(
+          [type="radio"]
+        ):focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--color-border-info);
+        box-shadow: 0 0 0 3px var(--color-background-info);
+      }
+      select {
+        cursor: pointer;
+      }
+
+      /* Range slider — model writes bare <input type="range">, styling automatic */
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 4px;
+        background: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
+        border-radius: 2px;
+        outline: none;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--color-background-primary);
+        border: 1px solid var(--color-border-secondary);
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          transform 0.15s;
+      }
+      input[type="range"]:hover::-webkit-slider-thumb {
+        border-color: var(--color-border-primary);
+        transform: scale(1.1);
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--color-background-primary);
+        border: 1px solid var(--color-border-secondary);
+        cursor: pointer;
+      }
+
+      /* Button defaults — model writes bare <button>, interaction states automatic */
+      button:not(#action-btns button) {
+        padding: 8px 16px;
+        font-size: 14px;
+        background: transparent;
+        color: var(--color-text-primary);
+        border: 0.5px solid var(--color-border-secondary);
+        border-radius: var(--border-radius-md);
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          transform 0.1s;
+      }
+      button:not(#action-btns button):hover {
+        background: var(--color-background-secondary);
+      }
+      button:not(#action-btns button):active {
+        background: var(--color-border-tertiary);
+        transform: scale(0.98);
+      }
+
+      /* Headings — bare tags get correct color in both modes */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        color: var(--color-text-primary);
+      }
+
+      .leader {
+        stroke: var(--t);
+        stroke-width: 0.5;
+        stroke-dasharray: 4 3;
+        fill: none;
+      }
+
+      /* Color ramp classes — apply to <g> or shape element (rect/ellipse/circle/polygon), never <path>.
+     light-dark() responds to ancestor color-scheme, not just OS preference. */
+      g.c-purple > rect,
+      g.c-purple > ellipse,
+      g.c-purple > circle,
+      g.c-purple > polygon,
+      rect.c-purple,
+      ellipse.c-purple,
+      circle.c-purple,
+      polygon.c-purple {
+        fill: light-dark(#eeedfe, #3c3489);
+        stroke: light-dark(#534ab7, #afa9ec);
+      }
+      .c-purple > .th,
+      .c-purple > .t {
+        fill: light-dark(#3c3489, #cecbf6);
+      }
+      .c-purple > .ts {
+        fill: light-dark(#534ab7, #afa9ec);
+      }
+      g.c-teal > rect,
+      g.c-teal > ellipse,
+      g.c-teal > circle,
+      g.c-teal > polygon,
+      rect.c-teal,
+      ellipse.c-teal,
+      circle.c-teal,
+      polygon.c-teal {
+        fill: light-dark(#e1f5ee, #085041);
+        stroke: light-dark(#0f6e56, #5dcaa5);
+      }
+      .c-teal > .th,
+      .c-teal > .t {
+        fill: light-dark(#085041, #9fe1cb);
+      }
+      .c-teal > .ts {
+        fill: light-dark(#0f6e56, #5dcaa5);
+      }
+      g.c-coral > rect,
+      g.c-coral > ellipse,
+      g.c-coral > circle,
+      g.c-coral > polygon,
+      rect.c-coral,
+      ellipse.c-coral,
+      circle.c-coral,
+      polygon.c-coral {
+        fill: light-dark(#faece7, #712b13);
+        stroke: light-dark(#993c1d, #f0997b);
+      }
+      .c-coral > .th,
+      .c-coral > .t {
+        fill: light-dark(#712b13, #f5c4b3);
+      }
+      .c-coral > .ts {
+        fill: light-dark(#993c1d, #f0997b);
+      }
+      g.c-pink > rect,
+      g.c-pink > ellipse,
+      g.c-pink > circle,
+      g.c-pink > polygon,
+      rect.c-pink,
+      ellipse.c-pink,
+      circle.c-pink,
+      polygon.c-pink {
+        fill: light-dark(#fbeaf0, #72243e);
+        stroke: light-dark(#993556, #ed93b1);
+      }
+      .c-pink > .th,
+      .c-pink > .t {
+        fill: light-dark(#72243e, #f4c0d1);
+      }
+      .c-pink > .ts {
+        fill: light-dark(#993556, #ed93b1);
+      }
+      g.c-gray > rect,
+      g.c-gray > ellipse,
+      g.c-gray > circle,
+      g.c-gray > polygon,
+      rect.c-gray,
+      ellipse.c-gray,
+      circle.c-gray,
+      polygon.c-gray {
+        fill: light-dark(#f1efe8, #444441);
+        stroke: light-dark(#5f5e5a, #b4b2a9);
+      }
+      .c-gray > .th,
+      .c-gray > .t {
+        fill: light-dark(#444441, #d3d1c7);
+      }
+      .c-gray > .ts {
+        fill: light-dark(#5f5e5a, #b4b2a9);
+      }
+      g.c-blue > rect,
+      g.c-blue > ellipse,
+      g.c-blue > circle,
+      g.c-blue > polygon,
+      rect.c-blue,
+      ellipse.c-blue,
+      circle.c-blue,
+      polygon.c-blue {
+        fill: light-dark(#e6f1fb, #0c447c);
+        stroke: light-dark(#185fa5, #85b7eb);
+      }
+      .c-blue > .th,
+      .c-blue > .t {
+        fill: light-dark(#0c447c, #b5d4f4);
+      }
+      .c-blue > .ts {
+        fill: light-dark(#185fa5, #85b7eb);
+      }
+      g.c-green > rect,
+      g.c-green > ellipse,
+      g.c-green > circle,
+      g.c-green > polygon,
+      rect.c-green,
+      ellipse.c-green,
+      circle.c-green,
+      polygon.c-green {
+        fill: light-dark(#eaf3de, #27500a);
+        stroke: light-dark(#3b6d11, #97c459);
+      }
+      .c-green > .th,
+      .c-green > .t {
+        fill: light-dark(#27500a, #c0dd97);
+      }
+      .c-green > .ts {
+        fill: light-dark(#3b6d11, #97c459);
+      }
+      g.c-amber > rect,
+      g.c-amber > ellipse,
+      g.c-amber > circle,
+      g.c-amber > polygon,
+      rect.c-amber,
+      ellipse.c-amber,
+      circle.c-amber,
+      polygon.c-amber {
+        fill: light-dark(#faeeda, #633806);
+        stroke: light-dark(#854f0b, #ef9f27);
+      }
+      .c-amber > .th,
+      .c-amber > .t {
+        fill: light-dark(#633806, #fac775);
+      }
+      .c-amber > .ts {
+        fill: light-dark(#854f0b, #ef9f27);
+      }
+      g.c-red > rect,
+      g.c-red > ellipse,
+      g.c-red > circle,
+      g.c-red > polygon,
+      rect.c-red,
+      ellipse.c-red,
+      circle.c-red,
+      polygon.c-red {
+        fill: light-dark(#fcebeb, #791f1f);
+        stroke: light-dark(#a32d2d, #f09595);
+      }
+      .c-red > .th,
+      .c-red > .t {
+        fill: light-dark(#791f1f, #f7c1c1);
+      }
+      .c-red > .ts {
+        fill: light-dark(#a32d2d, #f09595);
+      }
+
+      /* Mermaid class/ER diagrams — match house aesthetic.
+     Mermaid v11 class/ER renderers use <path> (not <rect>) with inline stroke/fill
+     attrs that IGNORE themeVariables mainBkg/nodeBorder. Labels are
+     <foreignObject><div><span class="nodeLabel"><p>text</p> — NOT <text>. All style
+     fixes require !important to beat inline attrs + mermaid's inline <style>.
+     Selectors target .classDiagram/.erDiagram SVG root classes (always present)
+     rather than a .mermaid wrapper (which the model sometimes omits). */
+      svg.classDiagram,
+      svg.erDiagram {
+        font-size: 13px;
+        max-width: 100%;
+        height: auto;
+      }
+      /* Mermaid sizes foreignObject to fit measured text width. If we upsize post-render,
+     text clips. So: overflow visible on FO, and widen inner div past its max-width. */
+      svg.classDiagram foreignObject,
+      svg.erDiagram foreignObject {
+        overflow: visible;
+      }
+      svg.classDiagram foreignObject > div,
+      svg.erDiagram foreignObject > div {
+        max-width: none !important;
+      }
+      /* Body text: members, methods, attribute rows */
+      svg.classDiagram .nodeLabel,
+      svg.erDiagram .nodeLabel,
+      svg.classDiagram .label foreignObject div,
+      svg.erDiagram .label foreignObject div {
+        font-family: var(--font-sans) !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        color: var(--color-text-secondary) !important;
+      }
+      /* Titles: classDiagram wraps in .label-group; erDiagram wraps in .name */
+      svg.classDiagram .label-group .nodeLabel,
+      svg.erDiagram .name .nodeLabel {
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        color: var(--color-text-primary) !important;
+      }
+      /* Kill mermaid's inline style="font-weight: bolder" on the .label wrapper */
+      svg.classDiagram .label-group .label {
+        font-weight: 500 !important;
+      }
+      /* Edge labels (relationship verbs + cardinality) */
+      svg.classDiagram .edgeLabel,
+      svg.classDiagram .edgeLabel span,
+      svg.classDiagram .edgeTerminals foreignObject div,
+      svg.erDiagram .edgeLabel,
+      svg.erDiagram .edgeLabel span {
+        font-size: 11px !important;
+        color: var(--color-text-tertiary) !important;
+      }
+      /* Box outlines, row stripes, dividers — all rendered as <path> with inline attrs.
+     Mermaid's '#id .node path { fill:... }' CSS beats fill="none" attr — force fill:none. */
+      svg.classDiagram .node path[stroke]:not([stroke="none"]),
+      svg.classDiagram .divider path,
+      svg.erDiagram .node path[stroke]:not([stroke="none"]),
+      svg.erDiagram .divider path {
+        stroke: var(--color-border-tertiary) !important;
+        stroke-width: 0.5px !important;
+        fill: none !important;
+      }
+      /* classDiagram: box fill (inside .basic.label-container). Mermaid's inline CSS
+     '#id .node path { stroke:... }' beats the stroke="none" attr (SVG attrs have
+     lowest specificity), and the fill path is open (no Z) so the phantom stroke
+     only paints top/right/bottom — left edge looks darker. Kill the stroke. */
+      svg.classDiagram .node .basic path[fill]:not([fill="none"]) {
+        fill: var(--color-background-primary) !important;
+        stroke: none !important;
+        stroke-width: 0 !important;
+      }
+      /* erDiagram: header row (anonymous first-child <g>) uses secondary bg */
+      svg.erDiagram .node > g:first-child > path[fill]:not([fill="none"]) {
+        fill: var(--color-background-secondary) !important;
+      }
+      /* erDiagram: row stripes */
+      svg.erDiagram .row-rect-odd path[fill]:not([fill="none"]) {
+        fill: var(--color-background-primary) !important;
+      }
+      svg.erDiagram .row-rect-even path[fill]:not([fill="none"]) {
+        fill: var(--color-background-secondary) !important;
+      }
+      /* Connector lines */
+      svg.erDiagram .relationshipLine,
+      svg.classDiagram .relation {
+        stroke: var(--color-text-tertiary) !important;
+        stroke-width: 1px !important;
+      }
+      svg.classDiagram .marker,
+      svg.classDiagram marker path,
+      svg.erDiagram .marker,
+      svg.erDiagram marker path {
+        stroke: var(--color-text-tertiary) !important;
+        stroke-width: 1px !important;
+      }
+      svg.classDiagram
+        marker
+        path[fill]:not([fill="none"]):not([fill="transparent"]),
+      svg.erDiagram
+        marker
+        path[fill]:not([fill="none"]):not([fill="transparent"]) {
+        fill: var(--color-text-tertiary) !important;
+      }
+      /* Relationship label background — kill default 0.7 opacity */
+      svg.classDiagram .labelBkg,
+      svg.erDiagram .labelBkg {
+        background-color: var(--color-background-primary) !important;
+        opacity: 1 !important;
+      }
+
+      body {
+        position: relative;
+      }
+      #vis-container {
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+      #vis-container > svg {
+        display: block;
+        margin-inline: auto;
+        max-width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      /* Action buttons group.
+     hidden attr is removed on tool-input (final) so buttons never show during streaming.
+     Popover items: Copy to clipboard, Download file, Save as artifact. */
+      #action-btns {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 2147483647;
+        display: flex;
+        gap: 4px;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      /* display:flex above would override UA [hidden] — restore it */
+      #action-btns[hidden] {
+        display: none;
+      }
+      body:hover #action-btns {
+        opacity: 1;
+      }
+      /* 28×28 chip style for the ⋯ trigger.
+     bg-100 at rest (visible over widget content), bg-300 on hover.
+     No border — bg change is enough hover feedback. Transparent border stays
+     for layout stability. Fallback light-dark() values match the design-system
+     --bg-100/--bg-300 tokens (widget iframe doesn't receive them via host
+     context, only --color-background-* semantic vars). */
+      #action-btns > button {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--border-radius-sm, 6px);
+        background: var(--bg-100, light-dark(#faf9f5, #262624));
+        border: 1px solid transparent;
+        color: var(--color-text-secondary, #3d3d3a);
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      #action-btns > button:hover {
+        background: var(--bg-300, light-dark(#f0eee6, #141413));
+      }
+      /* Popover — drops down-left from the trigger.
+     Styled to match the native claude.ai Radix dropdown: white bg, backdrop
+     blur, 0.5px border, subtle shadow. Items are single-line icon + label,
+     matching the conversation menu (Star/Rename/Add to project). */
+      #more-popover {
+        position: absolute;
+        top: calc(100% + 4px);
+        right: 0;
+        min-width: 8rem;
+        padding: 6px;
+        border-radius: 12px;
+        background: var(--color-background-primary, #fff);
+        border: 0.5px solid var(--color-border-secondary, rgba(0, 0, 0, 0.1));
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        box-shadow: 0 2px 8px
+          light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.24));
+        font-family: var(--font-sans, system-ui);
+        color: var(--color-text-secondary, #3d3d3a);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-4px);
+        transition:
+          opacity 0.15s ease,
+          transform 0.15s ease,
+          visibility 0s linear 0.15s;
+      }
+      /* Reveal only when hovering the ⋯ trigger or the popover itself. A 4px
+     dead-zone between trigger and popover would close it, so
+     #more-popover:hover keeps it open during the crossing. */
+      #more-btn:hover ~ #more-popover,
+      #more-popover:hover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition:
+          opacity 0.15s ease,
+          transform 0.15s ease,
+          visibility 0s;
+      }
+      /* Popover items — single-line icon + label, matching native dropdown menu */
+      .more-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 8px;
+        border: none;
+        background: transparent;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: left;
+        font-family: var(--font-sans, system-ui) !important;
+        color: inherit;
+        transition: background 0.1s ease;
+        white-space: nowrap;
+      }
+      .more-item:hover {
+        background: var(--color-background-secondary, #f5f4ed);
+        color: var(--color-text-primary, #141413);
+      }
+      .more-item-icon {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .more-item-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .more-item-label {
+        font-family: var(--font-sans, system-ui) !important;
+        font-size: 14px;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+      #copy-toast {
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-20px);
+        background: var(--color-background-danger, #f7ecec);
+        color: var(--color-text-danger, #7f2c28);
+        border: 1px solid var(--color-border-danger, #a73d39);
+        font-family: var(--font-sans, system-ui);
+        font-size: 13px;
+        padding: 8px 14px;
+        border-radius: var(--border-radius-md, 8px);
+        pointer-events: none;
+        opacity: 0;
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+        z-index: 2147483647;
+        white-space: nowrap;
+      }
+      #copy-toast.visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* HTML scripts-loading shimmer */
+      #vis-container.scripts-loading {
+        pointer-events: none;
+        opacity: 0.7;
+      }
+      #vis-container.scripts-loading::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 10000;
+        overflow: hidden;
+      }
+      #vis-container.scripts-loading::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: 0;
+        width: 60%;
+        height: 200%;
+        z-index: 10001;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08)) 50%,
+          transparent 100%
+        );
+        animation: scriptsShimmer 2s ease-in-out infinite;
+      }
+      @keyframes scriptsShimmer {
+        0% {
+          transform: translateX(-100%) rotate(25deg);
+        }
+        100% {
+          transform: translateX(200%) rotate(25deg);
+        }
+      }
+    </style>
+    <style id="entry-animation">
+      /* Entry animation for streaming SVG elements.
+     Scoped to #vis-container.streaming — widget-main.ts adds the class on first
+     tool-input-partial and removes it on tool-input. After streaming, scripts
+     that rebuild SVG via innerHTML (e.g. slider-driven charts) won't trigger this.
+     Uses CSS individual transform property (scale) to avoid conflicts with SVG transform attribute.
+     Excludes elements with transform/opacity attributes to prevent CSS overriding SVG values. */
+      @keyframes svgFadeInScale {
+        from {
+          opacity: 0;
+          scale: 0.95;
+        }
+        to {
+          opacity: 1;
+          scale: 1;
+        }
+      }
+      #vis-container.streaming
+        :where(
+          svg,
+          circle,
+          rect,
+          path,
+          polygon,
+          polyline,
+          line,
+          ellipse,
+          g,
+          text
+        ):not([transform]):not([opacity]) {
+        transition:
+          fill 0.4s ease-out,
+          stroke 0.4s ease-out,
+          opacity 0.4s ease-out;
+        animation: svgFadeInScale 0.5s ease-out;
+        transform-origin: center;
+      }
+    </style>
+    <style id="mcp-host-variables">
+      :root {
+        --color-background-primary: light-dark(
+          rgba(255, 255, 255, 1),
+          rgba(48, 48, 46, 1)
+        );
+        --color-background-secondary: light-dark(
+          rgba(245, 244, 237, 1),
+          rgba(38, 38, 36, 1)
+        );
+        --color-background-tertiary: light-dark(
+          rgba(250, 249, 245, 1),
+          rgba(20, 20, 19, 1)
+        );
+        --color-background-inverse: light-dark(
+          rgba(20, 20, 19, 1),
+          rgba(250, 249, 245, 1)
+        );
+        --color-background-ghost: light-dark(
+          rgba(255, 255, 255, 0),
+          rgba(48, 48, 46, 0)
+        );
+        --color-background-info: light-dark(
+          rgba(214, 228, 246, 1),
+          rgba(37, 62, 95, 1)
+        );
+        --color-background-danger: light-dark(
+          rgba(247, 236, 236, 1),
+          rgba(96, 42, 40, 1)
+        );
+        --color-background-success: light-dark(
+          rgba(233, 241, 220, 1),
+          rgba(27, 70, 20, 1)
+        );
+        --color-background-warning: light-dark(
+          rgba(246, 238, 223, 1),
+          rgba(72, 58, 15, 1)
+        );
+        --color-background-disabled: light-dark(
+          rgba(255, 255, 255, 0.5),
+          rgba(48, 48, 46, 0.5)
+        );
+        --color-text-primary: light-dark(
+          rgba(20, 20, 19, 1),
+          rgba(250, 249, 245, 1)
+        );
+        --color-text-secondary: light-dark(
+          rgba(61, 61, 58, 1),
+          rgba(194, 192, 182, 1)
+        );
+        --color-text-tertiary: light-dark(
+          rgba(115, 114, 108, 1),
+          rgba(156, 154, 146, 1)
+        );
+        --color-text-inverse: light-dark(
+          rgba(255, 255, 255, 1),
+          rgba(20, 20, 19, 1)
+        );
+        --color-text-info: light-dark(
+          rgba(50, 102, 173, 1),
+          rgba(128, 170, 221, 1)
+        );
+        --color-text-danger: light-dark(
+          rgba(127, 44, 40, 1),
+          rgba(238, 136, 132, 1)
+        );
+        --color-text-success: light-dark(
+          rgba(38, 91, 25, 1),
+          rgba(122, 185, 72, 1)
+        );
+        --color-text-warning: light-dark(
+          rgba(90, 72, 21, 1),
+          rgba(209, 160, 65, 1)
+        );
+        --color-text-disabled: light-dark(
+          rgba(20, 20, 19, 0.5),
+          rgba(250, 249, 245, 0.5)
+        );
+        --color-text-ghost: light-dark(
+          rgba(115, 114, 108, 0.5),
+          rgba(156, 154, 146, 0.5)
+        );
+        --color-border-primary: light-dark(
+          rgba(31, 30, 29, 0.4),
+          rgba(222, 220, 209, 0.4)
+        );
+        --color-border-secondary: light-dark(
+          rgba(31, 30, 29, 0.3),
+          rgba(222, 220, 209, 0.3)
+        );
+        --color-border-tertiary: light-dark(
+          rgba(31, 30, 29, 0.15),
+          rgba(222, 220, 209, 0.15)
+        );
+        --color-border-inverse: light-dark(
+          rgba(255, 255, 255, 0.3),
+          rgba(20, 20, 19, 0.15)
+        );
+        --color-border-ghost: light-dark(
+          rgba(31, 30, 29, 0),
+          rgba(222, 220, 209, 0)
+        );
+        --color-border-info: light-dark(
+          rgba(70, 130, 213, 1),
+          rgba(70, 130, 213, 1)
+        );
+        --color-border-danger: light-dark(
+          rgba(167, 61, 57, 1),
+          rgba(205, 92, 88, 1)
+        );
+        --color-border-success: light-dark(
+          rgba(67, 116, 38, 1),
+          rgba(89, 145, 48, 1)
+        );
+        --color-border-warning: light-dark(
+          rgba(128, 92, 31, 1),
+          rgba(168, 120, 41, 1)
+        );
+        --color-border-disabled: light-dark(
+          rgba(31, 30, 29, 0.1),
+          rgba(222, 220, 209, 0.1)
+        );
+        --color-ring-primary: light-dark(
+          rgba(20, 20, 19, 0.7),
+          rgba(250, 249, 245, 0.7)
+        );
+        --color-ring-secondary: light-dark(
+          rgba(61, 61, 58, 0.7),
+          rgba(194, 192, 182, 0.7)
+        );
+        --color-ring-inverse: light-dark(
+          rgba(255, 255, 255, 0.7),
+          rgba(20, 20, 19, 0.7)
+        );
+        --color-ring-info: light-dark(
+          rgba(50, 102, 173, 0.5),
+          rgba(128, 170, 221, 0.5)
+        );
+        --color-ring-danger: light-dark(
+          rgba(167, 61, 57, 0.5),
+          rgba(205, 92, 88, 0.5)
+        );
+        --color-ring-success: light-dark(
+          rgba(67, 116, 38, 0.5),
+          rgba(89, 145, 48, 0.5)
+        );
+        --color-ring-warning: light-dark(
+          rgba(128, 92, 31, 0.5),
+          rgba(168, 120, 41, 0.5)
+        );
+        --font-sans: Anthropic Sans, sans-serif;
+        --font-mono: ui-monospace, monospace;
+        --font-weight-normal: 400;
+        --font-weight-medium: 500;
+        --font-weight-semibold: 600;
+        --font-weight-bold: 700;
+        --font-text-xs-size: 12px;
+        --font-text-sm-size: 14px;
+        --font-text-md-size: 16px;
+        --font-text-lg-size: 20px;
+        --font-heading-xs-size: 12px;
+        --font-heading-sm-size: 14px;
+        --font-heading-md-size: 16px;
+        --font-heading-lg-size: 20px;
+        --font-heading-xl-size: 24px;
+        --font-heading-2xl-size: 28px;
+        --font-heading-3xl-size: 36px;
+        --font-text-xs-line-height: 1.4;
+        --font-text-sm-line-height: 1.4;
+        --font-text-md-line-height: 1.4;
+        --font-text-lg-line-height: 1.25;
+        --font-heading-xs-line-height: 1.4;
+        --font-heading-sm-line-height: 1.4;
+        --font-heading-md-line-height: 1.4;
+        --font-heading-lg-line-height: 1.25;
+        --font-heading-xl-line-height: 1.25;
+        --font-heading-2xl-line-height: 1.1;
+        --font-heading-3xl-line-height: 1;
+        --border-radius-xs: 4px;
+        --border-radius-sm: 6px;
+        --border-radius-md: 8px;
+        --border-radius-lg: 10px;
+        --border-radius-xl: 12px;
+        --border-radius-full: 9999px;
+        --border-width-regular: 0.5px;
+        --shadow-hairline: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-sm:
+          0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        --shadow-md:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        --shadow-lg:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <marker
+          id="arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path
+            d="M2 1L8 5L2 9"
+            fill="none"
+            stroke="context-stroke"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </marker>
+      </defs>
+    </svg>
+
+    <div id="vis-container">
+      <style>
+        @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap");
+
+        :root {
+          --code-bg: color-mix(
+            in srgb,
+            var(--color-background-secondary) 80%,
+            transparent
+          );
+          --tab-active: var(--color-text-primary);
+          --accent: #5dcaa5;
+          --accent2: #7f77dd;
+          --warn: #ef9f27;
+          --danger: #e24b4a;
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        .guide {
+          font-family: var(--font-sans);
+          padding: 0 0 2rem;
+        }
+
+        .hero {
+          padding: 1.5rem 0 1rem;
+          margin-bottom: 0;
+        }
+        .hero h1 {
+          font-family: "Fraunces", serif;
+          font-size: 26px;
+          font-weight: 600;
+          color: var(--color-text-primary);
+          line-height: 1.2;
+        }
+        .hero p {
+          font-size: 14px;
+          color: var(--color-text-secondary);
+          margin-top: 6px;
+          line-height: 1.6;
+        }
+
+        .tabs {
+          display: flex;
+          gap: 12px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          position: sticky;
+          top: 0;
+          z-index: 10;
+        }
+        .tabs::-webkit-scrollbar {
+          display: none;
+        }
+
+        .tab-btn {
+          flex-shrink: 0;
+          background: none;
+          border: none;
+          border-bottom: 2px solid transparent;
+          padding: 12px 14px;
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--color-text-secondary);
+          cursor: pointer;
+          transition:
+            color 0.15s,
+            border-color 0.15s;
+          white-space: nowrap;
+          letter-spacing: 0.01em;
+        }
+        .tab-btn:hover {
+          color: var(--color-text-primary);
+        }
+        .tab-btn.active {
+          color: var(--accent);
+          border-bottom-color: var(--accent);
+        }
+
+        .panel {
+          display: none;
+          padding: 1.5rem 0;
+        }
+        .panel.active {
+          display: block;
+        }
+
+        .section-title {
+          font-size: 18px;
+          font-weight: 500;
+          color: var(--color-text-primary);
+          margin-bottom: 0.5rem;
+        }
+        .section-sub {
+          font-size: 14px;
+          color: var(--color-text-secondary);
+          line-height: 1.7;
+          margin-bottom: 1.25rem;
+        }
+
+        .code-block {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 12px;
+          line-height: 1.7;
+          background: var(--code-bg);
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: var(--border-radius-md);
+          padding: 1rem 1.25rem;
+          overflow-x: auto;
+          margin: 1rem 0;
+          color: var(--color-text-primary);
+        }
+        .kw {
+          color: var(--accent2);
+        }
+        .cls {
+          color: #5dcaa5;
+        }
+        .str {
+          color: var(--warn);
+        }
+        .cmt {
+          color: var(--color-text-secondary);
+          font-style: italic;
+        }
+        .fn {
+          color: #85b7eb;
+        }
+        .tag {
+          color: #f09595;
+        }
+
+        .pill-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin: 1rem 0;
+        }
+        .pill {
+          font-size: 12px;
+          padding: 4px 12px;
+          border-radius: 20px;
+          font-weight: 500;
+          border: 0.5px solid;
+        }
+        .pill.teal {
+          background: #e1f5ee;
+          color: #0f6e56;
+          border-color: #5dcaa5;
+        }
+        .pill.purple {
+          background: #eeedfe;
+          color: #3c3489;
+          border-color: #7f77dd;
+        }
+        .pill.amber {
+          background: #faeeda;
+          color: #633806;
+          border-color: #ba7517;
+        }
+        .pill.red {
+          background: #fcebeb;
+          color: #791f1f;
+          border-color: #e24b4a;
+        }
+        .pill.blue {
+          background: #e6f1fb;
+          color: #0c447c;
+          border-color: #378add;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .pill.teal {
+            background: #04342c;
+            color: #9fe1cb;
+            border-color: #1d9e75;
+          }
+          .pill.purple {
+            background: #26215c;
+            color: #cecbf6;
+            border-color: #534ab7;
+          }
+          .pill.amber {
+            background: #412402;
+            color: #fac775;
+            border-color: #ba7517;
+          }
+          .pill.red {
+            background: #501313;
+            color: #f7c1c1;
+            border-color: #a32d2d;
+          }
+          .pill.blue {
+            background: #042c53;
+            color: #b5d4f4;
+            border-color: #185fa5;
+          }
+        }
+
+        .card-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 12px;
+          margin: 1rem 0;
+        }
+        .card {
+          background: var(--color-background-secondary);
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: var(--border-radius-lg);
+          padding: 1rem;
+        }
+        .card-icon {
+          font-size: 20px;
+          margin-bottom: 8px;
+        }
+        .card h3 {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--color-text-primary);
+          margin-bottom: 4px;
+        }
+        .card p {
+          font-size: 12px;
+          color: var(--color-text-secondary);
+          line-height: 1.6;
+        }
+
+        .lifecycle-wrap {
+          margin: 1.25rem 0;
+        }
+        .lc-node {
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: var(--border-radius-md);
+          padding: 0.75rem 1rem;
+          margin-bottom: 2px;
+          cursor: pointer;
+          transition:
+            background 0.15s,
+            border-color 0.15s;
+          position: relative;
+        }
+        .lc-node:hover {
+          background: var(--color-background-secondary);
+          border-color: var(--color-border-secondary);
+        }
+        .lc-node.active {
+          border-color: var(--accent);
+          background: color-mix(
+            in srgb,
+            var(--color-background-secondary) 60%,
+            transparent
+          );
+        }
+        .lc-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .lc-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          flex-shrink: 0;
+        }
+        .lc-name {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--color-text-primary);
+        }
+        .lc-badge {
+          font-size: 10px;
+          padding: 2px 8px;
+          border-radius: 10px;
+          font-weight: 500;
+          margin-left: auto;
+        }
+        .lc-detail {
+          display: none;
+          margin-top: 0.75rem;
+          padding-top: 0.75rem;
+          border-top: 0.5px solid var(--color-border-tertiary);
+          font-size: 13px;
+          color: var(--color-text-secondary);
+          line-height: 1.7;
+        }
+        .lc-node.active .lc-detail {
+          display: block;
+        }
+        .lc-arrow {
+          text-align: center;
+          font-size: 12px;
+          color: var(--color-text-secondary);
+          padding: 2px 0;
+        }
+
+        .warn-box {
+          border-left: 3px solid var(--warn);
+          background: color-mix(in srgb, #faeeda 20%, transparent);
+          border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+          padding: 0.75rem 1rem;
+          margin: 1rem 0;
+          font-size: 13px;
+          color: var(--color-text-primary);
+          line-height: 1.6;
+        }
+        .danger-box {
+          border-left: 3px solid var(--danger);
+          background: color-mix(in srgb, #fcebeb 20%, transparent);
+          border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+          padding: 0.75rem 1rem;
+          margin: 1rem 0;
+          font-size: 13px;
+          color: var(--color-text-primary);
+          line-height: 1.6;
+        }
+        .ok-box {
+          border-left: 3px solid var(--accent);
+          background: color-mix(in srgb, #e1f5ee 20%, transparent);
+          border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+          padding: 0.75rem 1rem;
+          margin: 1rem 0;
+          font-size: 13px;
+          color: var(--color-text-primary);
+          line-height: 1.6;
+        }
+        .label {
+          font-size: 11px;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--color-text-secondary);
+          margin-bottom: 4px;
+        }
+
+        .compare-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          margin: 1rem 0;
+        }
+        @media (max-width: 500px) {
+          .compare-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .compare-box {
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: var(--border-radius-lg);
+          padding: 1rem;
+        }
+        .compare-box h4 {
+          font-size: 12px;
+          font-weight: 500;
+          margin-bottom: 8px;
+        }
+        .compare-box ul {
+          list-style: none;
+          padding: 0;
+        }
+        .compare-box li {
+          font-size: 12px;
+          color: var(--color-text-secondary);
+          padding: 3px 0;
+          display: flex;
+          gap: 6px;
+          line-height: 1.5;
+        }
+        .compare-box li::before {
+          content: "→";
+          color: var(--color-text-secondary);
+          flex-shrink: 0;
+        }
+
+        .gotcha-item {
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: var(--border-radius-lg);
+          overflow: hidden;
+          margin-bottom: 10px;
+        }
+        .gotcha-head {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 0.75rem 1rem;
+          cursor: pointer;
+          background: var(--color-background-secondary);
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--color-text-primary);
+          user-select: none;
+        }
+        .gotcha-head:hover {
+          background: color-mix(
+            in srgb,
+            var(--color-background-secondary) 70%,
+            var(--color-border-tertiary)
+          );
+        }
+        .gotcha-emoji {
+          font-size: 16px;
+          width: 24px;
+          text-align: center;
+        }
+        .gotcha-chevron {
+          margin-left: auto;
+          font-size: 11px;
+          color: var(--color-text-secondary);
+          transition: transform 0.2s;
+        }
+        .gotcha-body {
+          display: none;
+          padding: 0.75rem 1rem;
+          font-size: 13px;
+          color: var(--color-text-secondary);
+          line-height: 1.7;
+          border-top: 0.5px solid var(--color-border-tertiary);
+        }
+        .gotcha-item.open .gotcha-body {
+          display: block;
+        }
+        .gotcha-item.open .gotcha-chevron {
+          transform: rotate(180deg);
+        }
+
+        .demo-area {
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: var(--border-radius-lg);
+          overflow: hidden;
+          margin: 1rem 0;
+        }
+        .demo-toolbar {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 12px;
+          background: var(--color-background-secondary);
+          border-bottom: 0.5px solid var(--color-border-tertiary);
+          font-size: 11px;
+          font-weight: 500;
+          color: var(--color-text-secondary);
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+        }
+        .demo-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+        }
+        .demo-content {
+          padding: 1rem;
+        }
+
+        .step-list {
+          counter-reset: step;
+        }
+        .step-item {
+          display: flex;
+          gap: 12px;
+          margin-bottom: 1rem;
+          font-size: 13px;
+          line-height: 1.7;
+          color: var(--color-text-primary);
+        }
+        .step-num {
+          flex-shrink: 0;
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          background: var(--color-background-secondary);
+          border: 0.5px solid var(--color-border-secondary);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 11px;
+          font-weight: 500;
+          color: var(--color-text-secondary);
+          margin-top: 2px;
+        }
+
+        code {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 11px;
+          background: var(--code-bg);
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: 4px;
+          padding: 1px 5px;
+          color: var(--color-text-primary);
+        }
+      </style>
+      <div class="guide">
+        <div class="hero">
+          <h1>Web Components</h1>
+          <p>
+            A browser-native standard for building reusable, encapsulated HTML
+            elements — no framework required.
+          </p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab('what')">
+            What is it?
+          </button>
+          <button class="tab-btn" onclick="showTab('why')">Why use it?</button>
+          <button class="tab-btn" onclick="showTab('how')">How to use</button>
+          <button class="tab-btn" onclick="showTab('lifecycle')">
+            Lifecycle
+          </button>
+          <button class="tab-btn" onclick="showTab('misunderstood')">
+            Misconceptions
+          </button>
+          <button class="tab-btn" onclick="showTab('gotcha')">
+            Aha / Gotcha
+          </button>
+        </div>
+
+        <!-- WHAT -->
+        <div id="tab-what" class="panel active">
+          <p class="section-title">What is a web component?</p>
+          <p class="section-sub">
+            Web Components is a suite of
+            <strong>browser-native APIs</strong> that let you create fully
+            custom, reusable HTML tags — complete with their own styles, markup,
+            and behaviour — that work in any framework or none.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill teal">Custom Elements API</span>
+            <span class="pill purple">Shadow DOM API</span>
+            <span class="pill amber">HTML Templates</span>
+            <span class="pill blue">ES Modules</span>
+          </div>
+
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-icon" style="color: #5dcaa5">&#9632;</div>
+              <h3>Custom Elements</h3>
+              <p>
+                Define new HTML tags like <code>&lt;my-card&gt;</code>. Register
+                them with the browser's element registry.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon" style="color: #7f77dd">&#9711;</div>
+              <h3>Shadow DOM</h3>
+              <p>
+                An isolated DOM tree attached to your element. Styles inside
+                don't bleed out; outside styles don't bleed in.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon" style="color: #ef9f27">&#9650;</div>
+              <h3>HTML Templates</h3>
+              <p>
+                <code>&lt;template&gt;</code> and <code>&lt;slot&gt;</code> for
+                declarative markup that isn't rendered until cloned.
+              </p>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <span class="cmt">// 1. Define your component class</span>
+            <br />
+            <span class="kw">class</span> <span class="cls">MyCard</span>
+            <span class="kw">extends</span>
+            <span class="cls">HTMLElement</span> {
+            <br />
+            <span class="fn" style="margin-left: 24px">constructor</span>() {
+            <br />
+            <span class="kw" style="margin-left: 48px">super</span>();
+            <br />
+            <span class="kw" style="margin-left: 48px">this</span
+            >.attachShadow({ mode: <span class="str">'open'</span> });
+            <br />
+            <span class="kw" style="margin-left: 24px">}</span>
+            <br />
+            <br />
+            <span class="fn" style="margin-left: 24px">connectedCallback</span
+            >() {
+            <br />
+            <span class="kw" style="margin-left: 48px">this</span
+            >.shadowRoot.innerHTML =
+            <span class="str"
+              >`&lt;style&gt;p { color: teal; }&lt;/style&gt; &lt;p&gt;Hello
+              from shadow DOM!&lt;/p&gt;`</span
+            >; }
+            <br />
+            <span class="kw" style="margin-left: 24px">}</span>
+            <br />
+            <br />
+            <span class="cmt">// 2. Register it</span>
+            <br />
+            customElements.<span class="fn">define</span>(<span class="str"
+              >'my-card'</span
+            >, <span class="cls">MyCard</span>);
+            <br />
+            <br />
+            <span class="cmt">// 3. Use it anywhere in HTML</span>
+            <br />
+            <span class="tag">&lt;my-card&gt;&lt;/my-card&gt;</span>
+            <br />
+          </div>
+
+          <div class="warn-box">
+            <strong>The "Must have a hyphen" rule:</strong> Custom element names
+            must contain a dash (<code>-</code>). This is how the browser
+            distinguishes custom elements from native built-ins like
+            <code>&lt;div&gt;</code>. So <code>mycard</code> is invalid —
+            <code>my-card</code> is correct.
+          </div>
+        </div>
+
+        <!-- WHY -->
+        <div id="tab-why" class="panel">
+          <p class="section-title">What does it solve?</p>
+          <p class="section-sub">
+            Three real problems web components address head-on.
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-box">
+              <h4 style="color: var(--danger)">Before: Problems</h4>
+              <ul>
+                <li>CSS leaks between components</li>
+                <li>Locked into one framework</li>
+                <li>Reinventing the same UI patterns</li>
+                <li>Design systems tied to React/Vue</li>
+                <li>Third-party styles break your UI</li>
+              </ul>
+            </div>
+            <div class="compare-box">
+              <h4 style="color: #5dcaa5">After: Solutions</h4>
+              <ul>
+                <li>Shadow DOM = style isolation</li>
+                <li>Works with any (or no) framework</li>
+                <li>True reusable, portable elements</li>
+                <li>One design system for everyone</li>
+                <li>Encapsulated styles by default</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="section-sub" style="margin-top: 1.25rem">
+            When do you <em>actually</em> need this?
+          </p>
+
+          <div class="ok-box">
+            <strong>Great fit:</strong> Building a design system used across
+            multiple frameworks (React + Vue + Angular team). Widgets that ship
+            to third-party sites (embeds, chat widgets, analytics). Long-lived
+            UI that needs to survive framework migrations.
+          </div>
+          <div class="warn-box">
+            <strong>Overkill:</strong> A single-page React app you fully
+            control. Rapid prototyping. Anything where framework-component DX
+            matters more than portability.
+          </div>
+
+          <p class="label" style="margin-top: 1rem">Real-world adopters</p>
+          <div class="pill-row">
+            <span class="pill teal">GitHub</span>
+            <span class="pill purple">YouTube</span>
+            <span class="pill blue">Salesforce</span>
+            <span class="pill amber">Adobe Spectrum</span>
+            <span class="pill blue">Google Maps</span>
+          </div>
+        </div>
+
+        <!-- HOW -->
+        <div id="tab-how" class="panel">
+          <p class="section-title">How to build one</p>
+          <p class="section-sub">Four steps, start to finish.</p>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div>
+                Extend <code>HTMLElement</code> (or a more specific base like
+                <code>HTMLButtonElement</code>).
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div>
+                Call <code>super()</code> first in the constructor. Then
+                optionally attach a shadow root.
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div>
+                Use <code>connectedCallback</code> to set up the DOM and event
+                listeners when the element enters the page.
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div>
+                Register with
+                <code>customElements.define('tag-name', MyClass)</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-area">
+            <div class="demo-toolbar">
+              <div class="demo-dot" style="background: #e24b4a"></div>
+              <div class="demo-dot" style="background: #ef9f27"></div>
+              <div class="demo-dot" style="background: #5dcaa5"></div>
+              Full example with slots + attributes
+            </div>
+            <div class="demo-content">
+              <div class="code-block" style="margin: 0">
+                <span class="kw">class</span> <span class="cls">AlertBox</span>
+                <span class="kw">extends</span>
+                <span class="cls">HTMLElement</span> {
+                <br />
+                <span class="cmt" style="margin-left: 24px"
+                  >// Declare observed attributes</span
+                >
+                <br />
+                <span class="kw" style="margin-left: 24px">static get</span>
+                <span class="fn">observedAttributes</span>() {
+                <br />
+                <span class="kw" style="margin-left: 48px">return</span> [<span
+                  class="str"
+                  >'type'</span
+                >];
+                <br />
+                <span class="kw" style="margin-left: 24px">}</span>
+                <br />
+                <br />
+                <span class="fn" style="margin-left: 24px">constructor</span>()
+                {
+                <br />
+                <span class="kw" style="margin-left: 48px">super</span>();
+                <br />
+                <span class="kw" style="margin-left: 48px">this</span
+                >.attachShadow({ mode: <span class="str">'open'</span> });
+                <br />
+                <span class="kw" style="margin-left: 24px">}</span>
+                <br />
+                <br />
+
+                <span class="fn" style="margin-left: 24px"
+                  >connectedCallback</span
+                >() {
+                <br />
+                <span class="kw" style="margin-left: 48px">this</span>.<span
+                  class="fn"
+                  >render</span
+                >();
+                <br />
+                <span class="kw" style="margin-left: 24px">}</span>
+                <br />
+                <br />
+                <span class="fn" style="margin-left: 24px"
+                  >attributeChangedCallback</span
+                >(name, oldVal,
+                <br />
+                <span class="kw" style="margin-left: 48px">this</span>.<span
+                  class="fn"
+                  >render</span
+                >();
+                <span class="cmt">// re-render on change</span>
+                <br />
+                <span class="kw" style="margin-left: 24px">}</span>
+                <br />
+                <br />
+                <span class="fn" style="margin-left: 24px">render</span>() {
+                <br />
+                <span class="kw" style="margin-left: 48px">const</span> type =
+                <span class="kw">this</span>.<span class="fn">getAttribute</span
+                >(<span class="str">'type'</span>) ||
+                <span class="str">'info'</span>;
+                <br />
+                <span class="kw" style="margin-left: 48px">const</span>
+                <span class="kw">colors</span> = { info:
+                <span class="str">'#3B8BD4'</span>, success:
+                <span class="str">'#1D9E75'</span>, danger:
+                <span class="str">'#E24B4A'</span> };
+                <br />
+                <span class="kw" style="margin-left: 48px">this</span>.<span
+                  class="fn"
+                  >shadowRoot</span
+                >.innerHTML =
+                <span class="str"
+                  >`<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;style&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:host
+                  {
+                  <br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display:
+                  block;<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;padding:
+                  12px 16px;<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;border-left:
+                  4px solid ${colors[type] || colors.info};<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;border-radius:
+                  4px; background: #f9f9f9;
+                  <br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/style&gt;
+                  <br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;slot&gt;&lt;/slot&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`</span
+                >;
+                <br />
+                <span class="kw" style="margin-left: 24px">}</span>
+                <br />
+                <br />
+                customElements.<span class="fn">define</span>(<span class="str"
+                  >'alert-box'</span
+                >, <span class="cls">AlertBox</span>);
+                <br />
+                <br />
+                <span class="cmt">// Usage:</span>
+                <br />
+                <span class="tag">&lt;alert-box type="success"&gt;</span
+                >Saved!<span class="tag">&lt;/alert-box&gt;</span><br />
+                <span class="tag">&lt;alert-box type="danger"&gt;</span
+                >Error!<span class="tag">&lt;/alert-box&gt;</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="section-sub" style="margin-top: 1rem">Key APIs to know:</p>
+          <div class="pill-row">
+            <span class="pill teal">this.shadowRoot</span>
+            <span class="pill purple">this.getAttribute()</span>
+            <span class="pill amber">this.dispatchEvent()</span>
+            <span class="pill blue">&lt;slot&gt;</span>
+            <span class="pill teal">:host selector</span>
+          </div>
+        </div>
+
+        <!-- LIFECYCLE -->
+        <div id="tab-lifecycle" class="panel">
+          <p class="section-title">Lifecycle callbacks</p>
+          <p class="section-sub">
+            Click each callback to expand details. The order matters a lot —
+            especially <code>constructor</code> vs
+            <code>connectedCallback</code>.
+          </p>
+
+          <div class="lifecycle-wrap">
+            <div class="lc-node" onclick="toggleLC(this)">
+              <div class="lc-header">
+                <div class="lc-dot" style="background: #7f77dd"></div>
+                <span class="lc-name">constructor()</span>
+                <span class="lc-badge pill purple">Called once</span>
+              </div>
+              <div class="lc-detail">
+                <strong>When:</strong> Element is created (via
+                <code>new MyEl()</code> or parsed by HTML parser).<br /><br />
+                <strong>What to do:</strong> Call <code>super()</code> first.
+                Attach shadow root. Set up internal state. Initialize instance
+                properties.<br /><br />
+                <div class="danger-box" style="margin: 8px 0">
+                  <strong>Never touch attributes or child nodes here.</strong>
+                  They don't exist yet when the constructor runs during HTML
+                  parsing. The element is in the registry but not in the
+                  document yet.
+                </div>
+                <div class="code-block" style="margin: 0">
+                  <span class="fn">constructor</span>() {
+                  <span class="kw">super</span>();
+                  <span class="cmt">// MUST be first</span>
+                  <span class="kw">this</span>.attachShadow({ mode:
+                  <span class="str">'open'</span> });
+                  <span class="kw">this</span>._data = [];
+                  <span class="cmt">// OK: internal state</span>
+                  <span class="cmt">// BAD: this.getAttribute('x') → null</span>
+                  <span class="cmt">// BAD: this.innerHTML = '...'</span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="lc-arrow">↓ element added to DOM</div>
+
+            <div class="lc-node" onclick="toggleLC(this)">
+              <div class="lc-header">
+                <div class="lc-dot" style="background: #5dcaa5"></div>
+                <span class="lc-name">connectedCallback()</span>
+                <span class="lc-badge pill teal">Called on attach</span>
+              </div>
+              <div class="lc-detail">
+                <strong>When:</strong> Element is inserted into a connected
+                document. Can fire multiple times if the element is moved.<br /><br />
+                <strong>What to do:</strong> Set up the DOM, fetch data, add
+                event listeners, read attributes, subscribe to stores.<br /><br />
+                <div class="ok-box" style="margin: 8px 0">
+                  <strong>This is your "mount" hook.</strong> Attributes are
+                  readable here. Child nodes are in the DOM. It's equivalent to
+                  React's <code>useEffect(() => {}, [])</code> or Vue's
+                  <code>mounted()</code>.
+                </div>
+                <div class="warn-box" style="margin: 8px 0">
+                  <strong>Always check <code>this.isConnected</code></strong>
+                  inside async callbacks. By the time a fetch resolves, the
+                  element might have been removed.
+                </div>
+                <div class="code-block" style="margin: 0">
+                  <span class="kw">async</span>
+                  <span class="fn">connectedCallback</span>() {
+                  <span class="kw">this</span>.shadowRoot.innerHTML =
+                  <span class="str">`&lt;p&gt;Loading...&lt;/p&gt;`</span>;
+                  <span class="kw">const</span> data =
+                  <span class="kw">await</span>
+                  <span class="fn">fetchData</span>();
+                  <span class="kw">if</span> (!<span class="kw">this</span
+                  >.isConnected) <span class="kw">return</span>;
+                  <span class="cmt">// guard!</span>
+                  <span class="kw">this</span>.<span class="fn">render</span
+                  >(data); }
+                </div>
+              </div>
+            </div>
+
+            <div class="lc-arrow">↓ observed attribute changes</div>
+
+            <div class="lc-node" onclick="toggleLC(this)">
+              <div class="lc-header">
+                <div class="lc-dot" style="background: #ef9f27"></div>
+                <span class="lc-name"
+                  >attributeChangedCallback(name, old, new)</span
+                >
+                <span class="lc-badge pill amber">Reactive</span>
+              </div>
+              <div class="lc-detail">
+                <strong>When:</strong> An observed attribute changes. You must
+                declare which attributes you want to observe.<br /><br />
+                <div class="code-block" style="margin: 0">
+                  <span class="kw">static get</span>
+                  <span class="fn">observedAttributes</span>() {
+                  <span class="kw">return</span> [<span class="str"
+                    >'color'</span
+                  >, <span class="str">'label'</span>];
+                  <span class="cmt">// MUST declare</span>
+                  }
+
+                  <span class="fn">attributeChangedCallback</span>(name, oldVal,
+                  newVal) { <span class="kw">if</span> (name ===
+                  <span class="str">'color'</span>)
+                  <span class="kw">this</span>.<span class="fn"
+                    >updateColor</span
+                  >(newVal); }
+                </div>
+                <br />
+                <strong>Note:</strong> This fires even during upgrade (initial
+                parse), before <code>connectedCallback</code>.
+                <code>oldVal</code> will be <code>null</code> the first time.
+              </div>
+            </div>
+
+            <div class="lc-arrow">↓ element removed from DOM</div>
+
+            <div class="lc-node" onclick="toggleLC(this)">
+              <div class="lc-header">
+                <div class="lc-dot" style="background: #e24b4a"></div>
+                <span class="lc-name">disconnectedCallback()</span>
+                <span class="lc-badge pill red">Cleanup</span>
+              </div>
+              <div class="lc-detail">
+                <strong>When:</strong> Element is removed from the document.
+                Your teardown / cleanup hook.<br /><br />
+                <strong>What to do:</strong> Remove event listeners, cancel
+                timers, abort fetches, unsubscribe from stores.<br /><br />
+                <div class="ok-box" style="margin: 8px 0">
+                  Think of this as the equivalent of React's
+                  <code>useEffect</code> cleanup function or Vue's
+                  <code>unmounted()</code>.
+                </div>
+                <div class="code-block" style="margin: 0">
+                  <span class="fn">connectedCallback</span>() {
+                  <span class="kw">this</span>._controller =
+                  <span class="kw">new</span>
+                  <span class="cls">AbortController</span>(); document.<span
+                    class="fn"
+                    >addEventListener</span
+                  >(<span class="str">'keydown'</span>,
+                  <span class="kw">this</span>._onKey, { signal:
+                  <span class="kw">this</span>._controller.signal });
+                  <span class="cmt">// auto-removes</span>
+                  }
+
+                  <span class="fn">disconnectedCallback</span>() {
+                  <span class="kw">this</span>._controller.<span class="fn"
+                    >abort</span
+                  >(); <span class="cmt">// cleans up all listeners</span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="lc-arrow">↓ moved between documents</div>
+
+            <div class="lc-node" onclick="toggleLC(this)">
+              <div class="lc-header">
+                <div class="lc-dot" style="background: #378add"></div>
+                <span class="lc-name">adoptedCallback()</span>
+                <span class="lc-badge pill blue">Rare</span>
+              </div>
+              <div class="lc-detail">
+                <strong>When:</strong> Element is adopted into a different
+                document (e.g. moved into an <code>iframe</code>'s document via
+                <code>adoptNode()</code>). Rarely needed in practice, but useful
+                for cross-document widgets.
+              </div>
+            </div>
+          </div>
+
+          <div class="warn-box">
+            <strong>constructor vs connectedCallback — the golden rule:</strong
+            ><br />
+            Use <code>constructor</code> for one-time setup that doesn't touch
+            the DOM or attributes.<br />
+            Use <code>connectedCallback</code> for everything that renders or
+            reads attributes.<br />
+            The constructor may run before attributes exist —
+            <code>connectedCallback</code> is when the element is "live."
+          </div>
+        </div>
+
+        <!-- MISCONCEPTIONS -->
+        <div id="tab-misunderstood" class="panel">
+          <p class="section-title">Common misconceptions</p>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">🔁</span>
+              "Web components replace React / Vue"
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              Web components are a <em>primitives layer</em>, not a full
+              application framework. They have no built-in state management, no
+              routing, no reactive rendering system. React/Vue provide all of
+              that. You can <em>use</em> web components inside React, or build a
+              design system in web components that React apps consume — they're
+              complementary, not competing.
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">🛡️</span>
+              "Shadow DOM = security isolation"
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              Shadow DOM provides <em>style scoping</em> and
+              <em>DOM encapsulation</em>, not security. With
+              <code>mode: 'open'</code>, JavaScript on the page can still access
+              <code>element.shadowRoot</code>. Use
+              <code>mode: 'closed'</code> for stronger encapsulation — but even
+              then it's not a security boundary against the same-origin page
+              script.
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">🔤</span>
+              "Attributes and properties are the same thing"
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              They're not. <em>Attributes</em> live in HTML
+              (<code>getAttribute('label')</code>) — they're always strings.
+              <em>Properties</em> are JavaScript object properties
+              (<code>el.label</code>) — they can hold any type. A good component
+              syncs both: setting the property should update the attribute, and
+              vice versa. Forgetting this is a common source of bugs.
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">📦</span>
+              "You must use Shadow DOM with custom elements"
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              Nope. Shadow DOM is optional. You can build custom elements that
+              render directly into the light DOM (no shadow root at all). Some
+              cases — like form-associated custom elements, or when you want
+              global styles to apply — actually benefit from <em>not</em> using
+              Shadow DOM.
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">⚡</span>
+              "Web components don't work with server-side rendering"
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              Historically true, but now mostly solved.
+              <strong>Declarative Shadow DOM</strong> (supported in all modern
+              browsers) lets you ship shadow DOM markup in HTML without
+              JavaScript — enabling SSR-friendly web components. Frameworks like
+              Enhance and 11ty support this pattern.
+            </div>
+          </div>
+        </div>
+
+        <!-- GOTCHA -->
+        <div id="tab-gotcha" class="panel">
+          <p class="section-title">Aha moments &amp; gotchas</p>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">💡</span>
+              Attributes fire before connectedCallback — and that's useful
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              <code>attributeChangedCallback</code> is called during the upgrade
+              phase, <em>before</em> <code>connectedCallback</code>. This means
+              you can pre-configure state before the element is in the DOM.
+              Pattern: collect attribute values in
+              <code>attributeChangedCallback</code>, then do actual DOM work in
+              <code>connectedCallback</code>.
+              <div class="code-block" style="margin-top: 8px">
+                <span class="fn">attributeChangedCallback</span>(name, _, val) {
+                <br />
+                <span class="kw" style="margin-left: 24px">this</span
+                >._props[name] = val;
+                <span class="cmt">// store, don't render</span>
+                <br />
+                }
+                <br />
+                <br />
+                <span class="fn">connectedCallback</span>() {
+                <br />
+                <span class="kw" style="margin-left: 24px">this</span>.<span
+                  class="fn"
+                  >render</span
+                >(<span class="kw">this</span>._props);
+                <span class="cmt">// render with all props</span>
+                <br />
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">🕳️</span>
+              Slots don't copy DOM — they project it
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              Children you put inside a web component stay in the
+              <em>light DOM</em>. The <code>&lt;slot&gt;</code> inside shadow
+              DOM acts as a render hole — it projects the light DOM children
+              visually into shadow DOM, but they remain in the parent's DOM
+              tree. This means: light DOM children are still styled by outer
+              CSS, selectable by outer JS, and accessible as regular children.
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">🎨</span>
+              CSS custom properties pierce Shadow DOM
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              Regular CSS classes and rules can't enter shadow DOM — but
+              <strong>CSS custom properties (variables) can</strong>. This is
+              the standard API for theming web components from the outside.
+              <div class="code-block" style="margin-top: 8px">
+                <span class="cmt">/* outside: set the variable */</span>
+                <br />
+                my-button { --btn-color: royalblue; }
+                <br />
+                <br />
+                <span class="cmt">/* inside shadow DOM: consume it */</span>
+                <br />
+                :host { background: var(--btn-color, gray); }
+              </div>
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">🚨</span>
+              connectedCallback can fire more than once
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              If your element is removed and re-inserted into the DOM (common
+              with list reordering, animations, or framework reconciliation),
+              <code>connectedCallback</code> fires again. If your setup code
+              isn't idempotent, you'll get double event listeners, double
+              renders, or double data fetches. Guard against it:
+              <div class="code-block" style="margin-top: 8px">
+                <span class="fn">connectedCallback</span>() {
+                <br />
+                <span class="kw" style="margin-left: 24px">if</span> (<span
+                  class="kw"
+                  >this</span
+                >._initialized) <span class="kw">return</span>;<br />
+                <span class="kw" style="margin-left: 24px">this</span
+                >._initialized = <span class="kw">true</span>;<br />
+                <span class="kw" style="margin-left: 24px">this</span>.<span
+                  class="fn"
+                  >setup</span
+                >(); <br />}
+              </div>
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">🔧</span>
+              Forms don't see shadow DOM inputs by default
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              An <code>&lt;input&gt;</code> inside a shadow root is invisible to
+              ancestor <code>&lt;form&gt;</code> elements. The solution is
+              <strong>form-associated custom elements</strong>: set
+              <code>static formAssociated = true</code> and use
+              <code>this.internals_ = this.attachInternals()</code> to hook into
+              form APIs (<code>setFormValue</code>, validity, etc.).
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">🧩</span>
+              Property vs attribute mismatch with frameworks
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              React (pre v19) only sets HTML attributes, not JS properties — so
+              passing an array or object as a prop to a web component often
+              results in <code>"[object Object]"</code> as a string attribute.
+              React 19+ fixes this. Until then: either use a thin React wrapper,
+              or expose a JS property setter that React can call via a ref.
+            </div>
+          </div>
+
+          <div class="gotcha-item" onclick="toggleGotcha(this)">
+            <div class="gotcha-head">
+              <span class="gotcha-emoji">⏱️</span>
+              "Upgrade" — elements can exist before their definition loads
+              <span class="gotcha-chevron">▼</span>
+            </div>
+            <div class="gotcha-body">
+              The browser can parse <code>&lt;my-card&gt;</code> in HTML before
+              your JavaScript has registered <code>my-card</code>. The element
+              exists as an <code>HTMLElement</code> until the JS loads, then
+              it's "upgraded" to your custom class. You can await this:
+              <code>await customElements.whenDefined('my-card')</code>. Styling
+              pre-upgraded elements uses the <code>:not(:defined)</code> CSS
+              pseudo-class.
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        function showTab(id) {
+          document
+            .querySelectorAll(".panel")
+            .forEach((p) => p.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          document.getElementById("tab-" + id).classList.add("active");
+          event.target.classList.add("active");
+        }
+
+        function toggleLC(node) {
+          const wasActive = node.classList.contains("active");
+          document
+            .querySelectorAll(".lc-node")
+            .forEach((n) => n.classList.remove("active"));
+          if (!wasActive) node.classList.add("active");
+        }
+
+        function toggleGotcha(item) {
+          item.classList.toggle("open");
+        }
+      </script>
+    </div>
+  </body>
+</html>
